@@ -2,11 +2,11 @@
 # Prepare /ddnet (storage paths, default server.cfg with map votes) and run DDNet-Server.
 set -eu
 cd /ddnet
-# Search order: user dir (/ddnet), the bundled Novice pack, then the package's data dir.
+# Search order: user dir (/ddnet), the bundled Novice pack, then the official data dir.
 cat > storage.cfg <<CFG
 add_path \$USERDIR
 add_path /opt/ddnet-extra
-add_path \$DATADIR
+add_path /opt/ddnet/data
 add_path \$CURRENTDIR
 CFG
 if [ ! -e server.cfg ]; then
@@ -25,4 +25,4 @@ if [ ! -e server.cfg ]; then
     for f in /opt/ddnet-extra/maps/*.map; do m=$(basename "$f" .map); echo "add_vote \"$m\" \"change_map \\\"$m\\\"\""; done
   } > server.cfg
 fi
-exec /usr/games/DDNet-Server "sv_port $PORT; sv_name \"$NAME\"; sv_map \"$MAP\"; sv_max_clients $MAXCLIENTS; sv_register $REGISTER; exec server.cfg; $EXTRA_ARGS"
+exec /opt/ddnet/DDNet-Server "sv_port $PORT; sv_name \"$NAME\"; sv_map \"$MAP\"; sv_max_clients $MAXCLIENTS; sv_register $REGISTER; exec server.cfg; $EXTRA_ARGS"
